@@ -1,13 +1,20 @@
-# Walkthrough - Landing Page Sci-Fi Cyberpunk Redesign
+# Walkthrough - Festive Christmas/New Year Banner
 
-Successfully redesigned the landing page to adopt the exact same immersive, high-end dark sci-fi cyberpunk aesthetic as the login page (`bg-[#050810]`, vibrant neon accents, cosmic ambient glow effects).
+Successfully integrated the holiday image from the `NOEL` folder onto the home page with an automatic expiration mechanism that ensures it vanishes on or after **January 2nd, 2027 (`02/01/2027`)**.
 
 ## Changes
 
+### [NEW] [noel-banner.jpeg](file:///C:/Users/HERITIER/Desktop/JHJ/public/noel-banner.jpeg)
+- Copied `NOEL/NOEL IMAGE.jpeg` into the `public` directory so it can be served as a web asset.
+
+### [NEW] [FestiveBanner.jsx](file:///C:/Users/HERITIER/Desktop/JHJ/src/components/FestiveBanner.jsx)
+- Created an interactive festive banner/modal component.
+- Implemented date logic: `new Date() < new Date('2027-01-02T00:00:00')`.
+- Automatically hides the banner on and after January 2nd, 2027.
+- Includes session storage dismissal so users can close it during their visit.
+
 ### [MODIFY] [App.jsx](file:///C:/Users/HERITIER/Desktop/JHJ/src/App.jsx)
-- Updated `LandingPage` container background to `bg-[#050810]`.
-- Added atmospheric cosmic ambient glow gradients (`#9E7AFF`, `#00ff88`, `#53B1FD`) matching `LoginPage.jsx`.
-- Set section backgrounds to transparent so the 3D Three.js particle matrix and cyberpunk atmosphere shine through seamlessly.
+- Integrated `<FestiveBanner />` into the landing page flow.
 
 ## Verification Results
 

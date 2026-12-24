@@ -17,6 +17,7 @@ import Loader from './components/Loader';
 import PublicAIChatbot from './components/PublicAIChatbot';
 import ThreeBackground from './components/ThreeBackground';
 import GsapScrollProvider from './components/GsapScrollProvider';
+import FestiveBanner from './components/FestiveBanner';
 
 // Lazy load heavy pages
 const Blog = lazy(() => import('./pages/public/Blog'));
@@ -102,6 +103,7 @@ const LandingPage = () => {
 
   return (
     <div className="min-h-screen bg-paper dark:bg-luma-dark selection:bg-clay selection:text-paper font-body text-ink dark:text-white antialiased transition-colors duration-500 relative">
+      <FestiveBanner />
       {loading && <Loader onFinish={() => setLoading(false)} />}
       <CustomCursor />
       <Navbar />

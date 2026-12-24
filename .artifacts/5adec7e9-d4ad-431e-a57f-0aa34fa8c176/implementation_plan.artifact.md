@@ -1,24 +1,29 @@
-# Implementation Plan - Landing Page Sci-Fi Cyberpunk Redesign (Matching Login Style)
+# Implementation Plan - Festive Christmas/New Year Banner (Auto-expiring 02/01/2027)
 
-Redesign the landing page (`App.jsx`, `LandingPage`) to match the stunning, immersive dark sci-fi cyberpunk aesthetic of the login page (`bg-[#050810]`, vibrant neon green `#00ff88` and elite purple `#9E7AFF` accents, glassmorphism cards, glowing elements), ensuring the home page is rich, vibrant, and visually breathtaking.
+Integrate the festive image from the `NOEL` folder onto the home page (`LandingPage`), configured with an automatic expiration check so that it disappears on or after January 2nd, 2027 (`02/01/2027`).
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Theme Alignment**: Shift landing page background from light paper/dark to deep cosmic sci-fi `#050810` matching `LoginPage.jsx`.
-> - **Neon Accents**: Integrate neon green `#00ff88` and elite purple `#9E7AFF` glowing accents across sections, heroes, and cards.
+> - **Asset Copying**: `NOEL/NOEL IMAGE.jpeg` will be copied to `public/noel-banner.jpeg` so the web app can serve it.
+> - **Expiration Logic**: A date check (`new Date() < new Date('2027-01-02T00:00:00')`) will ensure the festive banner displays during the holiday season and automatically vanishes after January 2nd, 2027.
 
 ## Open Questions
 
-- None.
+- Should the festive banner be a prominent modal popup on arrival or a gorgeous header/hero banner on the home page? *(Proposed: A gorgeous interactive festive greeting banner/modal on the home page with a close button and auto-expiration)*.
 
 ## Proposed Changes
 
-### Landing Page Theme & Styling
+### Asset Management
+#### [NEW / COPY] [noel-banner.jpeg](file:///C:/Users/HERITIER/Desktop/JHJ/public/noel-banner.jpeg)
+- Copy `NOEL/NOEL IMAGE.jpeg` into `public/noel-banner.jpeg`.
+
+### Component Layer
+#### [NEW] [FestiveBanner.jsx](file:///C:/Users/HERITIER/Desktop/JHJ/src/components/FestiveBanner.jsx)
+- Component checking current date against `2027-01-02`. If valid, displays the festive image banner/modal with holiday greetings.
 
 #### [MODIFY] [App.jsx](file:///C:/Users/HERITIER/Desktop/JHJ/src/App.jsx)
-- Update `LandingPage` root container background to `bg-[#050810]` with cosmic neon ambient blur glows matching the login page.
-- Ensure all sections (`Hero`, `Services`, `Projects`, `Team`, `Impact`, `Contact`) inherit the high-end dark sci-fi matrix theme with neon highlights.
+- Import and render `<FestiveBanner />` on the landing page.
 
 ## Verification Plan
 
@@ -26,4 +31,5 @@ Redesign the landing page (`App.jsx`, `LandingPage`) to match the stunning, imme
 - Run `npm run build` to verify clean compilation.
 
 ### Manual Verification
-- Verify that the landing page now has the exact same immersive high-end dark sci-fi neon aesthetic as the login page.
+- Verify banner displays correctly on the home page and can be toggled/closed.
+- Test date logic by simulating expiration date if needed.
