@@ -22,7 +22,7 @@ const FestiveBanner = () => {
           <img
             src="/noel-banner.jpeg"
             alt="Joyeux Noël et Bonne Année 2027"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            className="w-full h-full object-contain bg-[#120E1E] group-hover:scale-105 transition-transform duration-700"
           />
         </div>
       </div>
